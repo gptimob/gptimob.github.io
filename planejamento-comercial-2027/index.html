@@ -278,7 +278,7 @@ var PED=[['Pauta da reunião de início de ano','A meta de cada corretor em 45 m
 function cal(){var h='';Q.forEach(function(q,qi){var c=C();h+='<div class="qh"><h3>'+(qi+1)+'º trimestre<span>'+q[0]+'</span></h3><small>Meta: '+n1.format(c.vend/4)+' vendas · '+M(c.com/4)+'</small></div><p class="sub">'+q[1]+'</p><div class="ms">';q[2].forEach(function(m,mi){var id=qi+'_'+mi,ex=extra[id]||[];h+='<div class="m"><h4>'+m[0]+'</h4><div class="s2">'+m[1]+'</div><div class="dt">'+m[2].map(function(d){return '<span>'+d+'</span>'}).join('')+'</div>';m[3].concat(ex).forEach(function(a,ai){var k=id+'_'+ai;h+='<label class="ck"><input type="checkbox" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+a+'</span></label>'});h+='<input class="add" data-x="'+id+'" placeholder="+ Ação da sua imobiliária"><div class="x">'+(m[3].concat(ex).filter(function(a,ai){return ck[id+'_'+ai]}).length)+' de '+(m[3].length+ex.length)+' sugestões feitas</div></div>'});h+='</div>'});$('cal').innerHTML=h}
 function mdPlan(c){var s='# Plano comercial 2027 · '+name()+'\n\n'+tx(c).split('\n').slice(1).map(function(l){return '- '+l.replace(/\n/g,'\n  ')}).join('\n')+'\n\n## Ano em 4 trimestres\n';Q.forEach(function(q,qi){s+='\n### '+(qi+1)+'º trimestre · '+q[0]+'\n';q[2].forEach(function(m,mi){var id=qi+'_'+mi;m[3].concat(extra[id]||[]).forEach(function(a,ai){s+='- ['+(ck[id+'_'+ai]?'x':' ')+'] '+m[0].slice(0,3).toLowerCase()+': '+a+'\n'})})});return s}
 function r4(){var c=C(),h='',ad=c.corr>0?c.corr:1;
- h+='<div class="hero"><div><div class="t">Plano comercial 2027</div><div style="font:700 22px Bricolage Grotesque;margin-top:4px">'+name()+'</div><div class="big">'+R(c.com)+'<small>de comissão no ano</small></div><div class="chips">'+(c.g!==null?'<span>'+(c.g>=0?'+':'')+nf.format(c.g)+'% sobre 2026</span>':'')+'<span>'+nf.format(Math.ceil(c.vend))+' vendas</span><span>VGV '+M(c.vgv)+'</span><span>'+c.corr+' corretores</span></div></div><div class="hb noprint"><button class="p" data-a="ia">Copiar para a minha IA</button><button data-a="print">Imprimir o plano</button><button data-a="md">Copiar em Markdown</button><button data-a="dl">Copiar para o Notion ou Word</button></div></div>';
+ h+='<div class="hero"><div><div class="t">Plano comercial 2027</div><div style="font:700 22px Bricolage Grotesque;margin-top:4px">'+name()+'</div><div class="big">'+R(c.com)+'<small>de comissão no ano</small></div><div class="chips">'+(c.g!==null?'<span>'+(c.g>=0?'+':'')+nf.format(c.g)+'% sobre 2026</span>':'')+'<span>'+nf.format(Math.ceil(c.vend))+' vendas</span><span>VGV '+M(c.vgv)+'</span><span>'+c.corr+' corretores</span></div></div><div class="hb noprint"><button class="p" data-a="ia">Copiar para a minha IA</button><button data-a="mural">Imprimir mural (A3/A2)</button><button data-a="print">Imprimir o plano</button><button data-a="md">Copiar em Markdown</button><button data-a="dl">Copiar para o Notion ou Word</button></div></div>';
  h+='<div class="s3"><div class="card"><h2>Funil do ano</h2><div class="fn"><div style="background:#0A1F5C;width:100%"><span>'+nf.format(Math.ceil(c.lead))+' leads</span><span>'+nf.format(c.leadM)+'/mês</span></div><div style="background:#1E4FD8;width:82%"><span>'+nf.format(Math.ceil(c.vis))+' visitas</span><span>'+nf.format(c.visM)+'/mês</span></div><div style="background:#12B5E5;width:64%"><span>'+nf.format(Math.ceil(c.prop))+' propostas</span><span>'+n1.format(c.prop/12)+'/mês</span></div><div style="background:#16C7A8;color:#06231d;width:46%"><span>'+nf.format(Math.ceil(c.vend))+' vendas</span><span>'+n1.format(c.vm)+'/mês</span></div></div><p class="h">Resultado: '+M(c.com)+' de comissão · VGV '+M(c.vgv)+'</p></div>';
  var fica=Math.max(0,1-c.rep),cp=c.cmv>0?Math.min(1,c.cpv/c.cmv):0;
  h+='<div class="card"><h2>Para onde vai cada venda</h2><div style="font:800 28px Bricolage Grotesque;color:#0A1F5C">'+R(c.cmv)+'</div><p class="h">de comissão média por venda</p><div class="bar"><i style="width:'+(c.rep*100)+'%;background:#A9B7D6"></i><i style="width:'+(cp*100*fica)+'%;background:#12B5E5"></i><i style="width:'+Math.max(0,(1-c.rep-cp*fica)*100)+'%;background:#0A1F5C"></i></div><div class="leg"><div>Repasse ao corretor e captador <b>'+R(c.cmv*c.rep)+'</b></div><div>Custo para vender <b>'+R(c.cpv)+'</b></div><div>Fica na imobiliária <b>'+R(c.sobra)+'</b></div></div><div class="al ok" style="margin-top:10px">Cada R$ 1 investido para vender volta como R$ '+n1.format(c.ret)+' de comissão que fica.</div></div>';
@@ -317,6 +317,12 @@ function show(){document.querySelectorAll('[data-s]').forEach(function(s){s.hidd
  $('steps').innerHTML=STEPS.map(function(s,i){return '<button type="button" data-st="'+i+'" class="'+(i===step?'on':i<step?'ok':'')+'"><b><i>'+(i<step?'✓':i+1)+'</i>'+s[0]+'</b><small>'+s[1]+'</small></button>'}).join('');
  $('prev').style.visibility=step?'visible':'hidden';$('next').style.display=step<4?'':'none';
  if(step===3)cal();if(step===4)r4();scrollTo(0,0)}
+function muralQ(f){return Q.map(function(q,qi){return{t:q[0],s:f(qi),m:q[2].map(function(m){return[m[0].slice(0,3),m[3][0]]})}})}
+function muralV(c){var ad=Math.max(1,c.corr);return{kicker:'Plano comercial 2027',name:name(),big:R(c.com),bigLabel:'de comissão no ano',chips:[nf.format(Math.ceil(c.vend))+' vendas',' VGV '+M(c.vgv),c.corr+' corretores'].concat(c.g!==null?[(c.g>=0?'+':'')+nf.format(c.g)+'% sobre 2026']:[]),
+cols:[{t:'O que a meta pede, por mês',rows:[[nf.format(c.leadM),'leads'],[nf.format(c.visM),'visitas'],[n1.format(c.vm),'vendas'],[n1.format(c.cap/12),'captações']]},
+{t:'Cada corretor, por mês',rows:[[n1.format(c.leadM/ad),'leads para atender'],[n1.format(c.visM/ad),'visitas'],[n1.format(c.vm/ad),'vendas'],[R(c.com/12/ad),'de comissão']]},
+{t:'Equipe e dinheiro',rows:[[String(c.corr),'corretores (hoje '+c.hoje+')'],[R(c.cmv),'comissão média por venda'],[R(c.cpv),'custo para vender'],[R(c.sobra),'fica por venda']]}],
+q:muralQ(function(qi){return n1.format(c.vend/4)+' vendas · '+M(c.com/4)})}}
 function setView(v){view=v;$('V').hidden=v!=='V';$('L').hidden=v!=='L';$('steps').parentNode.parentNode.style.display='';$('goL').textContent=v==='V'?'Ir para o plano de locação':'Ir para o plano de vendas';$('steps').hidden=v!=='V';if(v==='L'&&window.LShow)window.LShow();$('lsteps').hidden=v!=='L';scrollTo(0,0)}
 function syncUI(){document.querySelectorAll('#segm button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mode)});$('lmeta').textContent=mode==='m'?'Comissão bruta por mês':'Comissão bruta no ano';
  document.querySelectorAll('#segq button').forEach(function(b){b.classList.toggle('on',b.dataset.q===qm)});$('prew').hidden=qm!=='p';$('qh').textContent=qm==='c'?'O corretor responde o lead, qualifica, agenda e faz a visita.':'O pré-atendimento responde e qualifica; o corretor só faz a visita.';
@@ -326,7 +332,7 @@ function copy(t,b){var old=b?b.textContent:'';function done(ok){if(!b)return;b.t
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},fb);else fb()}catch(e){fb()}}
 var IAP='\n\nPEDIDO: Analise este plano como consultor da minha imobiliária. Diga o que é pouco realista, os maiores riscos, as 5 ações de maior impacto para os primeiros 90 dias e que dados eu devo levantar para confirmar as premissas. Seja franco se a meta não for realista.';
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
- if(d.a){var c=C();if(d.a==='ia')copy(tx(c)+IAP,t);else if(d.a==='r0')copy(tx(c),t);else if(d.a==='md')copy(mdPlan(c),t);else if(d.a==='ped')copy(tx(c)+'\n\nPEDIDO: '+PED[pi][2],t);else if(d.a==='lia')copy(ltx(lc())+IAP.replace('Analise este plano','Analise este plano de locação'),t);else if(d.a==='print')window.print();else if(d.a==='loc')setView('L');
+ if(d.a){var c=C();if(d.a==='ia')copy(tx(c)+IAP,t);else if(d.a==='r0')copy(tx(c),t);else if(d.a==='md')copy(mdPlan(c),t);else if(d.a==='ped')copy(tx(c)+'\n\nPEDIDO: '+PED[pi][2],t);else if(d.a==='lia')copy(ltx(lc())+IAP.replace('Analise este plano','Analise este plano de locação'),t);else if(d.a==='print')window.print();else if(d.a==='mural')window.Mural(muralV(c));else if(d.a==='loc')setView('L');
   else if(d.a==='dl')copy(mdPlan(c),t);return}
  if(d.go){step=+d.go;show();return}if(d.st){step=+d.st;show();return}
  if(d.m){mode=d.m;syncUI();rr();sv();return}if(d.q){qm=d.q;syncUI();rr();sv();return}
@@ -404,7 +410,7 @@ function rr(){var c=C(),g=c.hoje?(c.meta/c.hoje-1)*100:0,cl=cls(g);
  if(st===5)r5();}
 function cal(){var c=C(),h='';Q.forEach(function(q,qi){h+='<div class="qh"><h3>'+(qi+1)+'º trimestre<span>'+q[0]+'</span></h3><small>Meta: '+nf.format(Math.round(c.novos/4))+' contratos novos · carteira de '+nf.format(Math.round(c.hoje+(c.meta-c.hoje)*(qi+1)/4))+'</small></div><p class="sub">'+q[1]+'</p><div class="ms">';q[2].forEach(function(m,mi){var id=qi+'_'+mi,ex=extra[id]||[],all=m[3].concat(ex);h+='<div class="m"><h4>'+m[0]+'</h4><div class="s2">'+m[1]+'</div><div class="dt">'+m[2].map(function(d){return '<span>'+d+'</span>'}).join('')+'</div>';all.forEach(function(a,ai){var k=id+'_'+ai;h+='<label class="ck"><input type="checkbox" data-lk="'+k+'"'+(ck[k]?' checked':'')+'><span>'+a+'</span></label>'});h+='<input class="add" data-lx="'+id+'" placeholder="+ Ação da sua imobiliária"><div class="x">'+all.filter(function(a,ai){return ck[id+'_'+ai]}).length+' de '+all.length+' sugestões feitas</div></div>'});h+='</div>'});$('lcal').innerHTML=h}
 function r5(){var c=C(),h='';
- h+='<div class="hero"><div><div class="t">Plano de locação 2027</div><div style="font:700 22px Bricolage Grotesque;margin-top:4px">'+nome()+'</div><div class="big">'+R(c.rec)+'<small>de receita em 2027</small></div><div class="chips"><span>'+nf.format(c.hoje)+' → '+nf.format(c.meta)+' contratos</span><span>'+nf.format(Math.round(c.novos))+' contratos novos</span><span>'+c.corr+' corretores</span></div></div><div class="hb noprint"><button class="p" data-la="ia">Copiar para a minha IA</button><button data-la="print">Imprimir o plano</button><button data-la="md">Copiar em Markdown</button><button data-la="vend">Ir para o plano de vendas</button></div></div>';
+ h+='<div class="hero"><div><div class="t">Plano de locação 2027</div><div style="font:700 22px Bricolage Grotesque;margin-top:4px">'+nome()+'</div><div class="big">'+R(c.rec)+'<small>de receita em 2027</small></div><div class="chips"><span>'+nf.format(c.hoje)+' → '+nf.format(c.meta)+' contratos</span><span>'+nf.format(Math.round(c.novos))+' contratos novos</span><span>'+c.corr+' corretores</span></div></div><div class="hb noprint"><button class="p" data-la="ia">Copiar para a minha IA</button><button data-la="mural">Imprimir mural (A3/A2)</button><button data-la="print">Imprimir o plano</button><button data-la="md">Copiar em Markdown</button><button data-la="vend">Ir para o plano de vendas</button></div></div>';
  h+='<div class="s3"><div class="card"><h2>Carteira</h2><div class="kp"><div><b>'+nf.format(c.meta)+'</b><small>contratos em dezembro</small></div><div><b>'+R(c.meta*c.admC)+'</b><small>administração por mês</small></div></div><p class="msg">Administração no ano <b>'+R(c.admAno)+'</b> + taxas de locação <b>'+R(c.taxas)+'</b>.</p></div>';
  h+='<div class="card"><h2>Entradas e saídas</h2><div class="kp"><div><b>'+nf.format(Math.round(c.enc))+'</b><small>contratos a repor</small></div><div><b>'+nf.format(Math.max(0,c.meta-c.hoje))+'</b><small>para crescer</small></div></div><p class="msg"><b>'+nf.format(Math.round(c.saem))+'</b> imóveis saem da administração, '+R(c.saem*c.admC)+' a menos por mês.</p></div>';
  h+='<div class="card"><h2>Valor do contrato</h2><div class="kp"><div><b>'+R(c.cpc)+'</b><small>custo por contrato</small></div><div><b>R$ '+n1.format(c.ret)+'</b><small>retorno por R$ 1</small></div></div><p class="msg">Rende <b>'+R(c.rende)+'</b> no 1º ano e fica <b>'+R(c.fica)+'</b>.</p></div></div>';
@@ -421,12 +427,18 @@ function show(){document.querySelectorAll('[data-ls]').forEach(function(s){s.hid
  $('lprev').style.visibility=st?'visible':'hidden';$('lnext').style.display=st<5?'':'none';
  if(st===4)cal();if(st===5)r5();scrollTo(0,0)}
 function sync(){document.querySelectorAll('#lseg button').forEach(function(b){b.classList.toggle('on',b.dataset.lm===mode)});$('lmc').hidden=mode!=='c';$('lmr').hidden=mode!=='r'}
+function muralQ(f){return Q.map(function(q,qi){return{t:q[0],s:f(qi),m:q[2].map(function(m){return[m[0].slice(0,3),m[3][0]]})}})}
+function muralL(c){var ad=Math.max(1,c.corr);return{kicker:'Plano de locação 2027',name:nome(),big:R(c.rec),bigLabel:'de receita em 2027',chips:[nf.format(c.hoje)+' → '+nf.format(c.meta)+' contratos',nf.format(Math.round(c.novos))+' contratos novos',c.corr+' corretores'],
+cols:[{t:'O que a meta pede, por mês',rows:[[nf.format(c.leadM),'leads de inquilinos'],[nf.format(c.visM),'visitas'],[n1.format(c.nm),'contratos novos'],[n1.format(c.capt/12),'imóveis captados']]},
+{t:'Cada corretor, por mês',rows:[[nf.format(Math.round(c.leadM/ad)),'leads'],[nf.format(Math.round(c.visM/ad)),'visitas'],[n1.format(c.nm/ad),'contratos']]},
+{t:'Equipe e dinheiro',rows:[[String(c.corr),'corretores (hoje '+c.hc+')'],[String(c.adm),'na administração (hoje '+c.ha+')'],[R(c.cpc),'custo por contrato novo'],[R(c.rende),'rende no 1º ano']]}],
+q:muralQ(function(qi){return nf.format(Math.round(c.novos/4))+' contratos novos · carteira de '+nf.format(Math.round(c.hoje+(c.meta-c.hoje)*(qi+1)/4))})}}
 function copy(t,b){var old=b?b.textContent:'';function done(ok){if(!b)return;b.textContent=ok?'Copiado!':'Selecione e copie';setTimeout(function(){b.textContent=old},1600)}
  function fb(){try{var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();var ok=document.execCommand('copy');document.body.removeChild(x);done(ok)}catch(e){done(false)}}
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},fb);else fb()}catch(e){fb()}}
 var IAP='\n\nPEDIDO: Analise este plano de locação como consultor da minha imobiliária. Diga o que é pouco realista, os maiores riscos (saídas e captação em especial), as 5 ações de maior impacto para os primeiros 90 dias e que dados devo levantar para confirmar as premissas. Seja franco se a meta não for realista.';
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
- if(d.la){var c=C();if(d.la==='ia')copy(tx(c)+IAP,t);else if(d.la==='r0')copy(tx(c),t);else if(d.la==='md')copy(md(c),t);else if(d.la==='ped')copy(tx(c)+'\n\nPEDIDO: '+PED[pi][2],t);else if(d.la==='print')window.print();else if(d.la==='vend')window.__setView('V');return}
+ if(d.la){var c=C();if(d.la==='ia')copy(tx(c)+IAP,t);else if(d.la==='r0')copy(tx(c),t);else if(d.la==='md')copy(md(c),t);else if(d.la==='ped')copy(tx(c)+'\n\nPEDIDO: '+PED[pi][2],t);else if(d.la==='print')window.print();else if(d.la==='mural')window.Mural(muralL(c));else if(d.la==='vend')window.__setView('V');return}
  if(d.lgo){st=+d.lgo;show();return}if(d.lst){st=+d.lst;show();return}
  if(d.lm){mode=d.lm;sync();rr();sv();return}if(d.lp!==undefined){pi=+d.lp;r5();return}
  if(t.id==='lprev'){st=Math.max(0,st-1);show()}if(t.id==='lnext'){st=Math.min(5,st+1);show()}
@@ -436,6 +448,56 @@ document.addEventListener('change',function(e){var t=e.target;if(t.dataset.lk){c
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.lx&&t.value.trim()){var id=t.dataset.lx;(extra[id]=extra[id]||[]).push(t.value.trim());sv();cal()}});
 window.LShow=function(){st=0;sync();d90r();rr();show()};
 sync();d90r();rr();
+})();
+</script>
+<script>
+/* Mural para parede: uma folha só, em paisagem, que escala para A4, A3 ou A2 */
+(function(){
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sheet(o){
+ var h='<div class="sh"><div class="mt"><div><div class="mk">'+esc(o.kicker)+'</div><div class="mn">'+esc(o.name)+'</div></div><div class="mb"><b>'+esc(o.big)+'</b><span>'+esc(o.bigLabel)+'</span></div></div>';
+ h+='<div class="mc">'+o.chips.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div>';
+ h+='<div class="mg">'+o.cols.map(function(c){return '<div class="mcol"><h3>'+esc(c.t)+'</h3>'+c.rows.map(function(r){return '<div class="mr"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'}).join('')+'</div>'}).join('')+'</div>';
+ h+='<h3 class="mh">O ano em 4 trimestres</h3><div class="mq">'+o.q.map(function(q,i){return '<div class="mqc"><div class="mqh"><i>'+(i+1)+'º</i><b>'+esc(q.t)+'</b></div><small>'+esc(q.s)+'</small>'+q.m.map(function(m){return '<p><b>'+esc(m[0])+'</b>'+esc(m[1])+'</p>'}).join('')+'</div>'}).join('')+'</div>';
+ h+='<div class="mf"><span>GPT<b>Imob</b></span><span>Plano feito em gptimob.com.br/planejamento-comercial-2027</span></div></div>';
+ return h}
+var CSS='#mural{position:fixed;inset:0;z-index:99999;background:#050B1E;overflow:auto;padding:16px;font-family:"Instrument Sans",system-ui,sans-serif}'
++'#mural .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 auto 14px;max-width:1100px;color:#fff;font-size:14px}'
++'#mural .bar button{border:0;border-radius:999px;padding:10px 18px;font:600 14px "Instrument Sans",system-ui,sans-serif;cursor:pointer;background:#fff;color:#0A1F5C}'
++'#mural .bar button.p{background:linear-gradient(135deg,#1E4FD8,#12B5E5);color:#fff}'
++'#mural .bar p{flex-basis:100%;margin:0;text-align:center;color:#9FB2E8;font-size:13px}'
++'#mural .sheet{container-type:inline-size;width:min(1100px,94vw);margin:0 auto;aspect-ratio:297/210;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);-webkit-print-color-adjust:exact;print-color-adjust:exact}'
++'#mural .sh{width:100cqw;height:100%;padding:2.2cqw 3cqw 1.6cqw;display:flex;flex-direction:column;color:#101A33;font-size:1.3cqw;background:#fff}'
++'#mural .mt{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}'
++'#mural .mk{font:500 1.25cqw "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#12B5E5}'
++'#mural .mn{font:800 4cqw/1.02 "Bricolage Grotesque",system-ui,sans-serif;color:#0A1F5C;letter-spacing:-.02em;margin-top:.4cqw}'
++'#mural .mb{text-align:right;background:linear-gradient(135deg,#0A1F5C,#1E4FD8);color:#fff;border-radius:1.6cqw;padding:1.1cqw 2.2cqw}'
++'#mural .mb b{display:block;font:800 4.8cqw/1 "Bricolage Grotesque",system-ui,sans-serif;white-space:nowrap}#mural .mb span{font-size:1.4cqw;color:#BFD3FF}'
++'#mural .mc{display:flex;gap:1cqw;margin:.9cqw 0}#mural .mc span{border:.2cqw solid #CFD8EE;background:#EAF1FF;color:#0A1F5C;border-radius:99px;padding:.5cqw 1.5cqw;font-weight:700;font-size:1.5cqw}'
++'#mural .mg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}'
++'#mural .mcol{border:.2cqw solid #CFD8EE;border-radius:1.4cqw;padding:1cqw 1.5cqw;background:#F7FAFF}'
++'#mural h3{font:700 1.7cqw "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .6cqw;color:#1E4FD8}'
++'#mural .mr{display:flex;align-items:baseline;gap:1.2cqw;border-top:.15cqw solid #DDE6F8;padding:.35cqw 0}#mural .mr:first-of-type{border-top:0}'
++'#mural .mr b{font:800 2.9cqw/1 "Bricolage Grotesque",system-ui,sans-serif;color:#0A1F5C;min-width:14.5cqw;white-space:nowrap}#mural .mr span{font-size:1.35cqw;color:#3B4A73}'
++'#mural .mh{margin:1cqw 0 .5cqw;font-size:1.8cqw;color:#0A1F5C}'
++'#mural .mq{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;flex:1}'
++'#mural .mqc{border-top:.5cqw solid #12B5E5;background:#EAF1FF;border-radius:0 0 1.2cqw 1.2cqw;padding:.8cqw 1.2cqw}'
++'#mural .mqc:nth-child(2){border-color:#1E4FD8}#mural .mqc:nth-child(3){border-color:#16C7A8}#mural .mqc:nth-child(4){border-color:#0A1F5C}'
++'#mural .mqh{display:flex;gap:.8cqw;align-items:center}#mural .mqh i{font:800 1.6cqw "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;background:#0A1F5C;color:#fff;border-radius:99px;padding:.1cqw 1cqw}#mural .mqh b{font:700 1.8cqw/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:#0A1F5C}'
++'#mural .mqc small{display:block;color:#5B6890;font-size:1.15cqw;margin:.4cqw 0 .6cqw}#mural .mqc p{margin:.3cqw 0;font-size:1.2cqw;line-height:1.25}#mural .mqc p b{display:inline-block;min-width:4.4cqw;color:#1E4FD8;font:500 1.15cqw "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}'
++'#mural .mf{display:flex;justify-content:space-between;margin-top:.7cqw;font-size:1.1cqw;color:#5B6890}#mural .mf span:first-child{font:800 1.6cqw "Bricolage Grotesque",system-ui,sans-serif;color:#0A1F5C}#mural .mf b{color:#12B5E5}'
++'@media print{html,body{margin:0!important;background:#fff!important}body.pm>*:not(#mural){display:none!important}#mural{position:static;inset:auto;background:none;padding:0;overflow:visible}#mural .bar{display:none}#mural .sheet{width:100%;box-shadow:none}}';
+function size(s){var e=document.getElementById('pgst');if(!e){e=document.createElement('style');e.id='pgst';document.head.appendChild(e)}e.textContent='@page{size:'+s+' landscape;margin:0}'}
+function close(){var m=document.getElementById('mural');if(m)m.remove();document.body.classList.remove('pm')}
+window.Mural=function(o){
+ close();
+ if(!document.getElementById('mural-css')){var st=document.createElement('style');st.id='mural-css';st.textContent=CSS;document.head.appendChild(st)}
+ var m=document.createElement('div');m.id='mural';
+ m.innerHTML='<div class="bar"><button class="p" data-s="A3">Imprimir em A3</button><button data-s="A2">Imprimir em A2</button><button data-s="A4">Imprimir em A4</button><button data-x="1">Fechar</button><p>Na janela de impressão, escolha "Salvar como PDF". O PDF é vetorial: leve o arquivo à gráfica no tamanho que quiser, sem perder nitidez. Em A4 só serve de apoio na mesa.</p></div><div class="sheet">'+sheet(o)+'</div>';
+ m.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.x){close();return}if(b.dataset.s){size(b.dataset.s);document.body.classList.add('pm');setTimeout(function(){window.print()},60)}});
+ document.body.appendChild(m);m.scrollTop=0;
+ window.addEventListener('afterprint',function(){document.body.classList.remove('pm')},{once:true})
+};
 })();
 </script>
 </body></html>
