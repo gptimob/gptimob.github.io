@@ -486,8 +486,8 @@ var CSS='#mural{position:fixed;inset:0;z-index:99999;background:#050B1E;overflow
 +'#mural .mqh{display:flex;gap:.8cqw;align-items:center}#mural .mqh i{font:800 1.6cqw "Bricolage Grotesque",system-ui,sans-serif;font-style:normal;background:#0A1F5C;color:#fff;border-radius:99px;padding:.1cqw 1cqw}#mural .mqh b{font:700 1.8cqw/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:#0A1F5C}'
 +'#mural .mqc small{display:block;color:#5B6890;font-size:1.15cqw;margin:.4cqw 0 .6cqw}#mural .mqc p{margin:.3cqw 0;font-size:1.2cqw;line-height:1.25}#mural .mqc p b{display:inline-block;min-width:4.4cqw;color:#1E4FD8;font:500 1.15cqw "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}'
 +'#mural .mf{display:flex;justify-content:space-between;margin-top:.7cqw;font-size:1.1cqw;color:#5B6890}#mural .mf span:first-child{font:800 1.6cqw "Bricolage Grotesque",system-ui,sans-serif;color:#0A1F5C}#mural .mf b{color:#12B5E5}'
-+'@media print{html,body{margin:0!important;background:#fff!important}body.pm>*:not(#mural){display:none!important}#mural{position:static;inset:auto;background:none;padding:0;overflow:visible}#mural .bar{display:none}#mural .sheet{width:100%;box-shadow:none}}';
-function size(s){var e=document.getElementById('pgst');if(!e){e=document.createElement('style');e.id='pgst';document.head.appendChild(e)}e.textContent='@page{size:'+s+' landscape;margin:0}'}
++'@media print{html,body{margin:0!important;background:#fff!important}body.pm>*:not(#mural){display:none!important}#mural{position:static;inset:auto;background:none;padding:0;overflow:visible}#mural .bar{display:none}#mural .sheet{width:100%;aspect-ratio:297/209;box-shadow:none;break-after:avoid;page-break-after:avoid}}';
+function size(s){var e=document.getElementById('pgst');if(!e){e=document.createElement('style');e.id='pgst';document.head.appendChild(e)}var D={A4:'297mm 210mm',A3:'420mm 297mm',A2:'594mm 420mm'};e.textContent='@page{size:'+D[s]+';margin:0}'}
 function close(){var m=document.getElementById('mural');if(m)m.remove();document.body.classList.remove('pm')}
 window.Mural=function(o){
  close();
