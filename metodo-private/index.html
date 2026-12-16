@@ -77,7 +77,32 @@ tr.grp td{color:var(--cyan);font-weight:600;background:rgba(18,181,229,.08)}tr.t
 footer{padding:40px 0 60px;color:var(--mut);font-size:14px}footer a{color:var(--cyan)}
 @media(max-width:560px){.ph{flex-direction:column}.acts{flex-direction:row;align-items:center}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* visual da apresentação: mais claro, grade, brilhos e fotos */
+:root{--ink:#F4F7FF;--mut:#BFCDF5;--line:rgba(150,190,255,.38)}
+body{background-color:#0B1D55;background-image:radial-gradient(70vw 70vw at 8% 0%,rgba(50,110,255,.62),transparent 60%),radial-gradient(60vw 60vw at 100% 30%,rgba(18,181,229,.38),transparent 60%),radial-gradient(55vw 55vw at 40% 100%,rgba(22,199,168,.22),transparent 60%)}
+#fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#fx .gr{position:absolute;inset:-50%;background-image:linear-gradient(rgba(150,190,255,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(150,190,255,.38) 1px,transparent 1px);background-size:64px 64px;transform:perspective(700px) rotateX(62deg);opacity:.4;animation:gm 8s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%,transparent)}
+@keyframes gm{to{background-position:0 64px}}
+#fx .o{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(70px);opacity:.5;animation:fl 12s ease-in-out infinite}
+#fx .o1{background:#2E6BFF;top:10%;left:62%}#fx .o2{background:#12B5E5;bottom:8%;left:6%;animation-delay:-5s}
+@keyframes fl{50%{transform:translate(40px,-30px) scale(1.15)}}
+header{position:relative;margin-bottom:8px;background:linear-gradient(180deg,rgba(11,29,85,.25),rgba(11,29,85,.9)),url(../apresentacao-workshop/img/hero.jpg) center/cover;border-bottom:1px solid var(--line)}
+header .wrap{padding-bottom:30px}
+header p{color:#DCE6FF}
+nav{background:rgba(11,29,85,.78)}
+.pc,.s3,.how div,details.bd,.note,.note2{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.06));box-shadow:0 0 34px rgba(46,107,255,.2)}
+pre{background:rgba(6,16,50,.72);color:#E6F0FF}
+a:not(.lk):not(.tool){color:#5FD4FF;text-decoration:underline;text-underline-offset:3px}
+a:not(.lk):not(.tool):hover{color:#9BE7FF}
+nav a{color:#D3DEFF}nav a:hover{color:#fff}
+.bh{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:30px 26px 24px;margin-bottom:10px;background:linear-gradient(180deg,rgba(11,29,85,.35),rgba(11,29,85,.88)),var(--im,none) center/cover;box-shadow:0 0 40px rgba(46,107,255,.25)}
+.bh h2{margin-top:14px}.bh .sub{margin-bottom:0;color:#DCE6FF}
+#antes{--im:url(../apresentacao-workshop/img/phone.jpg)}#b1{--im:url(../apresentacao-workshop/img/aerial.jpg)}#b2{--im:url(../apresentacao-workshop/img/meet.jpg)}#b3{--im:url(../apresentacao-workshop/img/keys.jpg)}#b4{--im:url(../apresentacao-workshop/img/estrategia.jpg)}#b5{--im:url(../apresentacao-workshop/img/fim.jpg)}#base{--im:url(../apresentacao-workshop/img/night.jpg)}#ferramenta{--im:url(../apresentacao-workshop/img/interior.jpg)}
+.badge2{background:rgba(6,16,50,.75);color:#8FE8FF}header .tag{color:#8FE8FF}header .tag::before{background:#8FE8FF}nav a,nav a:hover{text-decoration:none!important}
+@media (prefers-reduced-motion:reduce){#fx .gr,#fx .o{animation:none}}
 </style></head><body>
+<div id="fx" aria-hidden="true"><div class="gr"></div><div class="o o1"></div><div class="o o2"></div></div>
 <header><div class="wrap"><div class="brand">GPT<span>Imob</span></div><div class="tag">Método Private · Workshop</div>
 <h1>Claude para donos de imobiliária <span class="grad">prompts e base de dados</span></h1>
 <p>Tudo o que você precisa para acompanhar o workshop em um lugar só. Copie, cole no Claude e siga na ordem.</p>
