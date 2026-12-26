@@ -1284,8 +1284,13 @@ footer .ft-one a:hover{text-decoration:underline}
 .pr-ct a:hover{text-decoration:underline}
 .fc-de{font:600 1.1rem var(--f-body);color:#AEB8C6;text-decoration:line-through;text-decoration-thickness:1.5px;margin-top:6px}
 .inst-ph{object-fit:cover;background:none;border:3px solid var(--am-light)}
-.inst .inst-ph{width:132px;height:132px}
-@media(max-width:600px){.inst .inst-ph{width:104px;height:104px}}
+.inst{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center;padding:28px}
+.inst>div{min-width:0}
+.inst h3{font-size:clamp(1.5rem,3vw,2rem)}
+.inst-fig{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-width:100%;box-shadow:0 24px 48px -24px rgba(10,14,21,.45);outline:3px solid var(--am-light);outline-offset:-3px}
+.inst-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.inst-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(10,14,21,.78));color:#fff;font:600 .82rem var(--f-body)}
+@media(max-width:760px){.inst{grid-template-columns:1fr;gap:22px;padding:18px}.inst-fig{max-width:420px;width:100%}}
 .top nav a.acc{border:1.5px solid rgba(255,255,255,.55);color:#fff;padding:7px 13px;border-radius:999px;font-weight:600;white-space:nowrap;display:inline-flex}
 .top nav a.acc:hover{border-color:#fff;background:rgba(255,255,255,.1);color:#fff}
 @media(max-width:820px){.top nav a.acc{display:inline-flex}}
@@ -1544,7 +1549,7 @@ footer .ft-one a:hover{text-decoration:underline}
 <section class="sec" id="instrutor">
   <div class="wrap">
     <div class="inst">
-      <img class="inst-a inst-ph" src="img/rafael.jpg" width="96" height="96" loading="lazy" decoding="async" alt="Rafael, fundador da GPTImob">
+      <figure class="inst-fig"><img src="img/rafael-palco.jpg" width="720" height="900" loading="lazy" decoding="async" alt="Rafael, fundador da GPTImob, com o microfone durante uma palestra para imobiliárias"><figcaption>Rafael em palestra para donos de imobiliária</figcaption></figure>
       <div>
         <span class="eyebrow">Quem ensina</span>
         <h3>Rafael, fundador da GPTImob</h3>
